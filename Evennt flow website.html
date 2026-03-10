@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EventFlow Website</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+    }
+
+    header {
+      background: #0072ff;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      margin: 0 10px;
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    section {
+      display: none; /* hide all sections by default */
+      padding: 40px;
+      text-align: center;
+    }
+
+    section.active {
+      display: block; /* show only active section */
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #0072ff;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>EventFlow</h1>
+  <nav>
+    <a onclick="showPage('splash')">Splash</a>
+    <a onclick="showPage('login')">Login</a>
+    <a onclick="showPage('dashboard')">Dashboard</a>
+    <a onclick="showPage('services')">Services</a>
+    <a onclick="showPage('wedding')">Wedding</a>
+    <a onclick="showPage('corporate')">Corporate</a>
+    <a onclick="showPage('galas')">Galas</a>
+    <a onclick="showPage('gallery')">Gallery</a>
+    <a onclick="showPage('booking')">Booking</a>
+    <a onclick="showPage('user')">User Dashboard</a>
+    <a onclick="showPage('logout')">Logout</a>
+  </nav>
+</header>
+
+<!-- Splash Screen -->
+<section id="splash" class="active">
+  <img src="splash.png" alt="splash event management.html">
+  <h2>Welcome to EventFlow</h2>
+  <a class="btn" onclick="showPage('login')">Get Started</a>
+</section>
+
+<!-- Login Page -->
+<section id="login">
+  <h2>Login</h2>
+   <img src="loginpage.png" alt="loginpage.html">
+  <form onsubmit="showPage('dashboard'); return false;">
+    <input type="text" placeholder="Username" required><br><br>
+    <input type="password" placeholder="Password" required><br><br>
+    <button class="btn" type="submit">Login</button>
+  </form>
+</section>
+
+<!-- Home Dashboard -->
+<section id="dashboard">
+  <h2>Home Dashboard</h2>
+  <img src="userdashboard.png" alt="Dashboard.html">
+  <p>Quick access to all event services.</p>
+</section>
+
+<!-- Services Page -->
+<section id="services">
+  <h2>Our Services</h2>
+  <img src="service.png" alt="Services.html">
+  <p>Explore Weddings, Corporate Events, and Galas.</p>
+</section>
+
+<!-- Wedding Page -->
+<section id="wedding">
+  <h2>Wedding Services</h2>
+  <img src="wedding photos.png" alt="Wedding.html">
+  <p>Elegant and personalized wedding arrangements.</p>
+</section>
+
+<!-- Corporate Page -->
+<section id="corporate">
+  <h2>Corporate Events</h2>
+  <img src="corporate photos.png" alt="Corporate.html">
+  <p>Professional setups for meetings and conferences.</p>
+</section>
+
+<!-- Galas Page -->
+<section id="galas">
+  <h2>Galas</h2>
+  <img src="galas.png" alt="gala.html">
+  <p>Luxurious gala nights and celebrations.</p>
+</section>
+
+<!-- Gallery Page -->
+<section id="gallery">
+  <h2>Gallery</h2>
+  <img src="gallery.png" alt="gallery.html">
+  <p>Memories from our past events.</p>
+</section>
+
+<!-- Booking Page -->
+<section id="booking">
+  <h2>Booking</h2>
+   <img src="Booking.png" alt="Booking.html">
+  <form>
+    <input type="text" placeholder="Your Name" required><br><br>
+    <input type="email" placeholder="Email" required><br><br>
+    <input type="date" required><br><br>
+    <button class="btn">Book Now</button>
+  </form>
+</section>
+
+<!-- User Dashboard -->
+<section id="user">
+  <h2>User Dashboard</h2>
+   <img src="userdashboard.png" alt="User Dashboard">
+  <p>Manage your bookings and profile here.</p>
+</section>
+
+<!-- Logout Page -->
+<section id="logout">
+  <h2>Logout</h2>
+   <img src="logout.png" alt="logout.html">
+  <p>You have been logged out successfully.</p>
+</section>
+
+<script>
+  function showPage(pageId) {
+    document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+    document.getElementById(pageId).classList.add("active");
+  }
+</script>
+
+</body>
+</html>
+
